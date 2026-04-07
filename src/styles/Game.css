@@ -1,0 +1,119 @@
+.game-view {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.game-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to right, var(--accent-neon), var(--accent-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.game-instructions {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* Tic Tac Toe */
+.ttt-board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 12px;
+}
+
+.ttt-cell {
+  background: var(--card-bg);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.ttt-cell:hover:not(.occupied) {
+  border-color: var(--accent-neon);
+}
+
+.ttt-cell.x { color: var(--accent-neon); text-shadow: var(--neon-glow); }
+.ttt-cell.o { color: var(--accent-purple); text-shadow: var(--purple-glow); }
+
+/* Rock Paper Scissors */
+.rps-options {
+  display: flex;
+  gap: 2rem;
+}
+
+.rps-btn {
+  font-size: 3rem;
+  background: var(--card-bg);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.rps-btn:hover {
+  transform: scale(1.1);
+  border-color: var(--accent-neon);
+}
+
+.rps-result {
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Number Guess */
+.ng-input-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.ng-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  color: #fff;
+  font-size: 1.25rem;
+  width: 100px;
+  text-align: center;
+}
+
+.ng-input:focus {
+  outline: none;
+  border-color: var(--accent-neon);
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.score-display {
+  font-size: 1.25rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--accent-neon);
+}
